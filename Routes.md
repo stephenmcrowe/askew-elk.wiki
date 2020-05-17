@@ -26,59 +26,59 @@ Response structure:
      - Create the categories and link them
      - Create a nutrition obj and link
      - End a transaction
-  - Response: 
+  - Response: recipe obj
 - PUT /recipes/:id
   - Payload: { updateObj }
   - Response: { id }
 - DELETE /recipes/:id
 
 ### user_controller
-GET /user/:id
-Payload: {  }
-Response: { id, username }
-GET /users
-Payload: { }
-Reponse: { }
-PUT /user/:id
-Payload: { id, updateObj }
-Response: { id, username }
-DELETE /user/:id
+- GET /user/:id
+  - Payload: {  }
+  - Response: { id, username }
+- GET /users
+  - Payload: { }
+  - Reponse: { }
+- PUT /user/:id
+  - Payload: { id, updateObj }
+  - Response: { id, username }
+- DELETE /user/:id
 
 ### history_controller
-GET /histories
-Authentication header gets user object from JWT
-GET /history
-Query params are required: { recipeID, dateOfEntry }
-Response: obj in database
-POST /histories
-Payload { recipeID, notes }
-Response: obj in database
-PUT /history
-Payload { recipeID, notes }
-Response: obj in database
-DELETE /history
-Payload { recipeID }
+- GET /histories
+  - Authentication header gets user object from JWT
+- GET /history
+  - Query params are required: { recipeID, dateOfEntry }
+  - Response: obj in database
+- POST /histories
+  - Payload { recipeID, notes }
+  - Response: obj in database
+- PUT /history
+  - Payload { recipeID, notes }
+  - Response: obj in database
+- DELETE /history
+  - Payload { recipeID }
 
 ### favorites_controller
-GET /favorites
-Authentication header gets user object from JWT
-GET /favorite
-Query params are required: { recipeID }
-Response: obj in database
-POST /favorites
-Payload { recipeID }
-Response: obj in database
-DELETE /favorite
-Payload { recipeID }
+- GET /favorites
+   - Authentication header gets user object from JWT
+- GET /favorite
+  - Query params are required: { recipeID }
+  - Response: obj in database
+- POST /favorites
+  - Payload { recipeID }
+  - Response: obj in database
+- DELETE /favorite
+  - Payload { recipeID }
 
 ### ratings_controller
-GET /ratings
-Authentication header gets user object from JWT
-POST /ratings
-Payload { recipeID, rating }
-Response: obj in database
-PUT /ratings
-Payload { recipeID, rating }
-Response: obj in database 
-Delete /ratings
-Payload { recipeID }
+- GET /ratings
+  - Authentication header gets user object from JWT
+- POST /ratings
+  - Payload { recipeID, rating }
+  - Response: obj in database
+- PUT /ratings
+  - Payload { recipeID, rating }
+  - Response: obj in database 
+- Delete /ratings
+  - Payload { recipeID }
