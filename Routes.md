@@ -46,7 +46,8 @@ Response structure:
 
 ### history_controller
 - GET /histories
-  - Authentication header gets user object from JWT
+  - Expects req.user.userID
+  - Returns [RecipeID, DateOfEntry, Notes] for all entries with UserID from request
 - GET /history
   - Query params are required: { recipeID, dateOfEntry }
   - Response: obj in database
