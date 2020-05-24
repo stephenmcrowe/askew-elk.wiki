@@ -34,31 +34,34 @@ Response structure:
 
 ### user_controller
 - GET /user/:id
-  - Payload: {  }
-  - Response: { id, username }
+  - Expects req.params.id
+  - Response: UserName and SALT, or error
 - GET /users
-  - Payload: { }
-  - Reponse: { }
+  - Expects nothing
+  - Reponse: all UserID, UserName in db
 - PUT /user/:id
-  - Payload: { id, updateObj }
-  - Response: { id, username }
+  - Expects req.body.UserName, req.body.Password, req.user.userID
+  - Response: delete succeeded, or error
 - DELETE /user/:id
+  - Expects req.user.userID
+  - Response: delete succeeded, or error
 
 ### history_controller
 - GET /histories
   - Expects req.user.userID
   - Returns [RecipeID, DateOfEntry, Notes] for all entries with UserID from request
 - GET /history
-  - Query params are required: { recipeID, dateOfEntry }
-  - Response: obj in database
-- POST /histories
-  - Payload { recipeID, notes }
-  - Response: obj in database
+  - Expects req.params.id, req.user.userID, req.body.DateOfEntry
+  - Response: Notes from database
+- POST /history
+  - Expects req.params.id, req.user.userID, req.body.Notes
+  - Response: insertion succeeded, or error
 - PUT /history
-  - Payload { recipeID, notes }
-  - Response: obj in database
+  - Expects req.body.Notes, req.params.id, req.user.userID, req.body.DateOfEntry
+  - Response: update succeeded, or error
 - DELETE /history
-  - Payload { recipeID }
+  - Expects req.params.id, req.user.userID, req.body.DateOfEntry
+  - Response: delete succeeded, or error
 
 ### favorites_controller
 - GET /favorites
