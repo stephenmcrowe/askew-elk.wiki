@@ -50,16 +50,16 @@ Response structure:
 - GET /histories
   - Expects req.user.userID
   - Returns [RecipeID, DateOfEntry, Notes] for all entries with UserID from request
-- GET /history
+- GET /history/:id (recipeid)
   - Expects req.params.id, req.user.userID, req.body.DateOfEntry
   - Response: Notes from database
-- POST /history
+- POST /history/:id (recipeid)
   - Expects req.params.id, req.user.userID, req.body.Notes
   - Response: insertion succeeded, or error
-- PUT /history
+- PUT /history/:id (recipeid)
   - Expects req.body.Notes, req.params.id, req.user.userID, req.body.DateOfEntry
   - Response: update succeeded, or error
-- DELETE /history
+- DELETE /history/:id (recipeid)
   - Expects req.params.id, req.user.userID, req.body.DateOfEntry
   - Response: delete succeeded, or error
 
