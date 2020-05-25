@@ -35,12 +35,12 @@ Response structure:
 ### user_controller
 - GET /user/:id
   - Expects req.params.id
-  - Response: UserName and SALT, or error
+  - Response: UserName, or error
 - GET /users
   - Expects nothing
   - Reponse: all UserID, UserName in db
 - PUT /user/:id
-  - Expects req.body.UserName, req.body.Password, req.user.userID
+  - Expects req.body.UserName, req.user.userID
   - Response: delete succeeded, or error
 - DELETE /user/:id
   - Expects req.user.userID
